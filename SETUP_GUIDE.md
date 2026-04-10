@@ -1,5 +1,4 @@
 # Driver Drowsiness Detection — Setup Guide
-# Driver Drowsiness Detection — Setup Guide
 
 ##  Project Overview
 
@@ -19,7 +18,7 @@ When drowsiness is detected, an alarm is triggered.
 
 ---
 
-# 🟢 Quick Start (Version 1 — Simple, no dlib)
+# Quick Start (Version 1 — Simple, no dlib)
 
 ##  Install dependencies
 
