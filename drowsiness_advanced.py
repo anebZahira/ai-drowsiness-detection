@@ -5,18 +5,17 @@ import threading
 import time
 import winsound
 
-# ─────────────────────────────────────────────
 # CONFIG
-# ─────────────────────────────────────────────
+
 EYE_CLOSED_TIME_WARNING = 2     # seconds
 EYE_CLOSED_TIME_DANGER = 4       # seconds
 
 stop_alarm = False
 alarm_state = 0  # 0=off, 1=warning, 2=danger
 
-# ─────────────────────────────────────────────
+
 # MEDIA PIPE SETUP
-# ─────────────────────────────────────────────
+
 mp_face_mesh = mp.solutions.face_mesh
 face_mesh = mp_face_mesh.FaceMesh(
     max_num_faces=1,
@@ -30,9 +29,9 @@ LEFT_EYE = [33, 160, 158, 133, 153, 144]
 RIGHT_EYE = [362, 385, 387, 263, 373, 380]
 
 
-# ─────────────────────────────────────────────
+
 # EYE RATIO FUNCTION (MediaPipe version)
-# ─────────────────────────────────────────────
+
 def eye_aspect_ratio(landmarks, eye_points, w, h):
     points = []
     for i in eye_points:
@@ -48,10 +47,8 @@ def eye_aspect_ratio(landmarks, eye_points, w, h):
     ear = (v1 + v2) / (2.0 * h_dist)
     return ear
 
-
-# ─────────────────────────────────────────────
 # CONTINUOUS ALARM
-# ─────────────────────────────────────────────
+
 def alarm_loop(level):
     global stop_alarm
 
@@ -62,15 +59,15 @@ def alarm_loop(level):
         time.sleep(0.2)
 
 
-# ─────────────────────────────────────────────
+
 # MAIN
-# ─────────────────────────────────────────────
+
 cap = cv2.VideoCapture(0)
 
 eyes_closed_start = None
 alarm_thread = None
 
-print("🚗 MediaPipe Drowsiness System Running...")
+print(" MediaPipe Drowsiness System Running...")
 
 while True:
     ret, frame = cap.read()
@@ -94,7 +91,6 @@ while True:
 
         ear = (left_ear + right_ear) / 2.0
 
-        # ── EYE STATE ──
         if ear < 0.20:
             eyes_closed = True
             if eyes_closed_start is None:
@@ -102,9 +98,9 @@ while True:
         else:
             eyes_closed_start = None
 
-    # ─────────────────────────────────────────────
+   
     # DROWSINESS LOGIC (LEVEL SYSTEM)
-    # ─────────────────────────────────────────────
+    
     alarm_state = 0
 
     if eyes_closed_start:
@@ -115,9 +111,9 @@ while True:
         elif duration > EYE_CLOSED_TIME_WARNING:
             alarm_state = 1
 
-    # ─────────────────────────────────────────────
+   
     # ALARM CONTROL (CONTINUOUS)
-    # ─────────────────────────────────────────────
+    
     if alarm_state > 0 and (alarm_thread is None or not alarm_thread.is_alive()):
         stop_alarm = False
         alarm_thread = threading.Thread(target=alarm_loop, args=(alarm_state,), daemon=True)
@@ -126,9 +122,9 @@ while True:
     if alarm_state == 0:
         stop_alarm = True
 
-    # ─────────────────────────────────────────────
+    
     # UI
-    # ─────────────────────────────────────────────
+   
     color = (0, 255, 0)
 
     if alarm_state == 1:
@@ -151,7 +147,6 @@ while True:
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
-# ─────────────────────────────────────────────
 stop_alarm = True
 cap.release()
 cv2.destroyAllWindows()

@@ -8,12 +8,12 @@
 import cv2
 import time
 import threading
-import winsound   # ✅ FIXED: no playsound needed
+import winsound  
 
 
-# ─── CONFIGURATION ─────────────────────────────────────────
+# CONFIGURATION 
 EYE_CLOSED_SECONDS = 2.0
-# ───────────────────────────────────────────────────────────
+
 
 
 def play_alarm():
@@ -98,7 +98,7 @@ def main():
                     cv2.rectangle(roi_color, (ex, ey),
                                   (ex+ew, ey+eh), (0, 255, 0), 2)
 
-        # ── TIMER LOGIC (FIXED) ─────────────────────────────
+       
         now = time.time()
 
         if eyes_detected:
@@ -111,7 +111,7 @@ def main():
 
             closed_duration = now - eyes_closed_since
 
-        # ── ALARM ───────────────────────────────────────────
+       
         alarm_triggered = closed_duration >= EYE_CLOSED_SECONDS
 
         if alarm_triggered and not alarm_playing:
